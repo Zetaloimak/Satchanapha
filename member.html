@@ -144,6 +144,38 @@
   .js .reveal{opacity:0;translate:0 32px}
   .js .reveal.in{opacity:1;translate:0 0;transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s),transform .4s var(--ease),box-shadow .4s,border-color .4s}
 
+  /* ---------- thank-you band, above the member list ---------- */
+  .thanks{text-align:center;margin-bottom:clamp(48px,7vw,80px)}
+  .thanks-orb{position:relative;display:block;width:96px;height:96px;margin:0 auto 28px;border-radius:50%;box-shadow:0 18px 36px -14px rgba(23,72,184,.75)}
+  .thanks-orb img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .thanks-orb::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);opacity:0;pointer-events:none}
+  .thanks-title{position:relative;display:inline-block;max-width:100%;font-family:var(--display);font-size:clamp(1.9rem,6vw,3.6rem);font-weight:800;line-height:1.35;color:var(--blue-deep)}
+  .thanks-title .w{display:inline-block;white-space:nowrap;margin:0 .08em}
+  .thanks-title::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(180px,60%);height:4px;border-radius:4px;background:var(--grad);transform:translateX(-50%)}
+  .thanks p{margin:34px auto 0;max-width:30em;font-family:var(--display);font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;line-height:1.6;color:var(--blue-deep)}
+  .thanks p+p{margin-top:12px}
+
+  /* thank-you motion: plays when the band is on screen (the script adds .in to its line);
+     with reduced motion the band simply stays in its plain layout */
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes orbIn{from{opacity:0;transform:scale(.3) rotate(-200deg)}to{opacity:1;transform:none}}
+    @keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(2);opacity:0}}
+    @keyframes focusIn{from{opacity:0;filter:blur(14px);transform:scale(1.25)}to{opacity:1;filter:blur(0);transform:none}}
+    @keyframes drawLine{from{transform:translateX(-50%) scaleX(0)}to{transform:translateX(-50%) scaleX(1)}}
+
+    .js .thanks-orb{opacity:0}
+    .js .thanks-title .w{opacity:0}
+    .js .thanks-title::after{transform:translateX(-50%) scaleX(0)}
+
+    .thanks:has(p.in) .thanks-orb{animation:orbIn 1s var(--ease) both}
+    .thanks:has(p.in) .thanks-orb::before{animation:ring 1.8s ease-out 1s 2}
+    .thanks:has(p.in) .thanks-title .w{animation:focusIn 1.1s var(--ease) both}
+    .thanks:has(p.in) .thanks-title .w:nth-child(1){animation-delay:.35s}
+    .thanks:has(p.in) .thanks-title .w:nth-child(2){animation-delay:.5s}
+    .thanks:has(p.in) .thanks-title .w:nth-child(3){animation-delay:.65s}
+    .thanks:has(p.in) .thanks-title::after{animation:drawLine .9s var(--ease) 1.2s both}
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width:1040px){
     .member-grid,.info-grid{grid-template-columns:repeat(2,1fr)}
@@ -197,6 +229,15 @@
   <div class="page" id="listView">
     <div class="blob b1" aria-hidden="true"></div>
     <div class="wrap">
+      <section class="thanks">
+        <div class="thanks-orb" aria-hidden="true"><img src="Satchanapha.png" alt="" width="96" height="96"></div>
+        <h2 class="thanks-title">
+          <span class="w">ขอบคุณ</span><span class="w">ทุกการโหวต</span><span class="w">พรรคสัจจะนภา</span>
+        </h2>
+        <p class="reveal">ขอบคุณทุกคนที่โหวตพรรคสัจจะนภาทำให้พวกเรามีคะแนนเสียง 259 คะแนน</p>
+        <p class="reveal">และทำให้พวกเรามีที่นั่งในสภา 4 ที่นั่ง</p>
+        <p class="reveal">ขอขอบคุณทุกคนที่ช่วยเลือกด้วยครับ</p>
+      </section>
       <h1 class="page-title">สมาชิกพรรค</h1>
       <span class="title-line" aria-hidden="true"></span>
       <p class="page-sub">สมาชิกทั้งหมด <span id="count"></span> คน</p>
@@ -507,6 +548,7 @@
   grid.innerHTML = members.map(cardHTML).join('');
   $('#count').textContent = members.length;
   revealIn(grid);
+  revealIn($('.thanks'));
 
   addEventListener('hashchange', route);
   route();

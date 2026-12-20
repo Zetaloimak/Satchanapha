@@ -183,3 +183,34 @@ section h2{position:relative;width:fit-content;max-width:100%}
   .anim,.anim.in{opacity:1;translate:none}
   .js section h2::after{transform:scaleX(1)}
 }
+
+/* ---------- thank-you band, sits right above the members section ---------- */
+.thanks{padding:clamp(24px,4vw,48px) 0 clamp(8px,2vw,16px);text-align:center}
+.thanks-orb{position:relative;display:block;width:96px;height:96px;margin:0 auto 28px;border-radius:50%;box-shadow:0 18px 36px -14px rgba(23,72,184,.75)}
+.thanks-orb img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.thanks-orb::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);opacity:0;pointer-events:none}
+.thanks-title{position:relative;display:inline-block;max-width:100%;font-family:var(--display);font-size:clamp(1.9rem,6vw,3.6rem);font-weight:800;line-height:1.35;color:var(--blue-deep)}
+.thanks-title .w{display:inline-block;white-space:nowrap;margin:0 .08em}
+.thanks-title::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(180px,60%);height:4px;border-radius:4px;background:var(--grad);transform:translateX(-50%)}
+.thanks p{margin-top:34px;font-family:var(--display);font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;color:var(--blue-deep)}
+
+/* thank-you motion: plays once the line under the title scrolls into view (app.js adds .in to it);
+   with reduced motion the section simply stays in its plain layout */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes orbIn{from{opacity:0;transform:scale(.3) rotate(-200deg)}to{opacity:1;transform:none}}
+  @keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(2);opacity:0}}
+  @keyframes focusIn{from{opacity:0;filter:blur(14px);transform:scale(1.25)}to{opacity:1;filter:blur(0);transform:none}}
+  @keyframes drawLine{from{transform:translateX(-50%) scaleX(0)}to{transform:translateX(-50%) scaleX(1)}}
+
+  .js .thanks-orb{opacity:0}
+  .js .thanks-title .w{opacity:0}
+  .js .thanks-title::after{transform:translateX(-50%) scaleX(0)}
+
+  .thanks .wrap:has(p.in) .thanks-orb{animation:orbIn 1s var(--ease) both}
+  .thanks .wrap:has(p.in) .thanks-orb::before{animation:ring 1.8s ease-out 1s 2}
+  .thanks .wrap:has(p.in) .thanks-title .w{animation:focusIn 1.1s var(--ease) both}
+  .thanks .wrap:has(p.in) .thanks-title .w:nth-child(1){animation-delay:.35s}
+  .thanks .wrap:has(p.in) .thanks-title .w:nth-child(2){animation-delay:.5s}
+  .thanks .wrap:has(p.in) .thanks-title .w:nth-child(3){animation-delay:.65s}
+  .thanks .wrap:has(p.in) .thanks-title::after{animation:drawLine .9s var(--ease) 1.2s both}
+}

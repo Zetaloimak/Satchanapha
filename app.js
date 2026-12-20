@@ -49,7 +49,7 @@
   $$('main section[id]').forEach(s => sectionIO.observe(s));
 
   /* ---------- scroll animations: items rise in, siblings stagger ---------- */
-  const animated = $$('section h2, .goals li, .policy, .member, .join-form, footer .wrap');
+  const animated = $$('section h2, .goals li, .policy, .member, .join-form, footer .wrap, .thanks p');
   animated.forEach(el => {
     const siblings = [...el.parentElement.children].filter(c => animated.includes(c));
     el.classList.add('anim');
