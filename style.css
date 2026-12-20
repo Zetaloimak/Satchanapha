@@ -192,7 +192,8 @@ section h2{position:relative;width:fit-content;max-width:100%}
 .thanks-title{position:relative;display:inline-block;max-width:100%;font-family:var(--display);font-size:clamp(1.9rem,6vw,3.6rem);font-weight:800;line-height:1.35;color:var(--blue-deep)}
 .thanks-title .w{display:inline-block;white-space:nowrap;margin:0 .08em}
 .thanks-title::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(180px,60%);height:4px;border-radius:4px;background:var(--grad);transform:translateX(-50%)}
-.thanks p{margin-top:34px;font-family:var(--display);font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;color:var(--blue-deep)}
+.thanks p{margin:34px auto 0;max-width:30em;font-family:var(--display);font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;line-height:1.6;color:var(--blue-deep)}
+.thanks p+p{margin-top:12px}
 
 /* thank-you motion: plays once the line under the title scrolls into view (app.js adds .in to it);
    with reduced motion the section simply stays in its plain layout */
